@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Q4 Drill 1</title>
+
+    <style>
+        body {
+            background-color: aliceblue;
+            font-family: monospace;
+            text-align: center;
+            margin-top: 50px;
+            zoom: 1.3;
+        }
+
+        h1 {
+            color: #886b86;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #219150;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>⚡ Electricity Consumption Classifier</h1>
+
+    <p>Enter your electricity usage (kWh) to see your category.</p>
+
+    <input type="number" id="kwh" placeholder="Enter kWh">
+    <br><br>
+
+    <button onclick="classify()">CLASSIFY</button>
+
+    <p id="output"></p>
+
+    <script>
+        function classify() {
+
+            let kwh = parseFloat(document.getElementById('kwh').value);
+
+            let result = "";
+
+            if (kwh >= 0 && kwh <= 100) {
+                result = "Lifeline Consumer - Discounted electricity rates";
+
+            } else if (kwh <= 200) {
+                result = "Low Consumption - Normal residential rate";
+
+            } else if (kwh <= 300) {
+                result = "Average Consumption - Typical electricity usage";
+
+            } else if (kwh <= 500) {
+                result = "High Consumption - Higher electricity usage";
+
+            } else if (kwh > 500) {
+                result = "Very High Consumption - Heavy electricity users";
+
+            } else {
+                alert("Please enter a valid number!");
+                return;
+            }
+
+            document.getElementById("output").innerHTML =
+                "Usage: " + kwh + " kWh<br>" + result;
+        }
+    </script>
+
+</body>
+</html>
